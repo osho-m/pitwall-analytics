@@ -1,6 +1,6 @@
 # pitwall-analytics
 
-Formula 1 end-to-end data science and analytics project covering the 2025 full season and the 2026 season in progress. The project builds ML models for race outcome prediction, clusters drivers into archetypes, detects anomalous race performances, and implements a GenAI retrieval system for natural language Q&A on F1 regulations and standings.
+Explore the 2025 Formula 1 season and the 2026 races in the dataset. The notebook predicts race outcomes, groups drivers by performance and flags unusual results. You can also ask questions about standings and regulations.
 
 ---
 
