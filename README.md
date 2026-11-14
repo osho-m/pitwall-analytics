@@ -97,12 +97,7 @@ Projects the final 2026 points total for all 22 drivers.
 - Features: car performance rating, driver skill rating, active aero adaptation, energy management, overtake mode efficiency, 2025 championship points, career wins, world championships
 - Preprocessing: StandardScaler
 
-Predicted 2026 top 3:
-```
-1. George Russell    (Mercedes)
-2. Charles Leclerc   (Ferrari)
-3. Lewis Hamilton    (Ferrari)
-```
+The [saved projections](f1_2026_championship_prediction.csv) put all 22 drivers on 420 points. The first three rows are tied with the other 19. See [why the scores tie](docs/championship-scores.md) before interpreting the row order.
 
 ### Podium Predictor (Gradient Boosting Classifier)
 Predicts probability of a top-3 finish.
@@ -111,7 +106,7 @@ Predicts probability of a top-3 finish.
 - Same 12 features as race winner model
 
 ### DNF Risk Predictor (Gradient Boosting Classifier)
-Flags retirement risk before a race.
+Estimates retirement risk using race data, including the actual number of pit stops. For a pre-race model, remove features that are only known during or after the race and evaluate again.
 
 - Target: `dnf` (binary)
 - Fix applied: `GradientBoostingClassifier` does not accept `class_weight`. Imbalance is handled by passing `sample_weight` to `.fit()` via `compute_sample_weight`:
@@ -236,7 +231,7 @@ pip install pandas numpy scikit-learn matplotlib seaborn scipy
 jupyter notebook F1_2026_DataScience_Project_v2.ipynb
 ```
 
-All CSV files must be in the same directory as the notebook before running.
+Keep the five input CSVs beside the notebook. Section 14 overwrites `f1_2026_championship_prediction.csv`, so save a copy first if you plan to compare runs. For a quick data check, [rebuild a driver's points total](docs/session-points.md) from the three sessions.
 
 
 ## Dataset on Kaggle
